@@ -416,6 +416,10 @@ if(hasG&&!reduced){
  gsap.from('.tile',{y:70,opacity:0,rotate:()=>gsap.utils.random(-3,3),stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lab-grid',start:'top 80%'}});
  const mb=$('#magbtn');mb.addEventListener('pointermove',e=>{const r=mb.getBoundingClientRect();gsap.to(mb,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.4,ease:'power2.out'})});mb.addEventListener('pointerleave',()=>gsap.to(mb,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'}));
  gsap.from('.sig',{x:-30,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#manifesto',start:'top 60%'}});
+ gsap.fromTo('.hs-img',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.hs',start:'top 80%'}});
+ gsap.fromTo('.hs img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.hs',start:'top bottom',end:'bottom 30%',scrub:true}});
+ gsap.from('.hs i,.hs figcaption',{scale:0,opacity:0,stagger:.06,duration:.5,ease:'back.out(2)',scrollTrigger:{trigger:'.hs',start:'top 70%'}});
+ gsap.from('.hs',{borderColor:'rgba(45,85,245,0)',duration:.8,scrollTrigger:{trigger:'.hs',start:'top 75%'}});
  gsap.fromTo('#manifesto',{fontVariationSettings:'"wdth" 80'},{fontVariationSettings:'"wdth" 104',ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top bottom',end:'bottom 30%',scrub:true}});
  gsap.from('.kit div',{y:24,opacity:0,stagger:.07,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.kit',start:'top 85%'}});
  const cw={v:62};gsap.to(cw,{v:104,ease:'none',onUpdate:()=>$('#ch').style.setProperty('--cw',cw.v.toFixed(1)),scrollTrigger:{trigger:'#contact',start:'top bottom',end:'top 20%',scrub:true}});
@@ -425,8 +429,9 @@ if(hasG&&!reduced){
  /* re-measure whenever the page height changes (fonts, viewer resizing) */
  let rT;const bodyRO=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>ScrollTrigger.refresh(),250)});bodyRO.observe(document.body);
  /* safety net: anything that has been on screen for a while is shown in full */
- const safe=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;setTimeout(()=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&parseFloat(getComputedStyle(el).opacity)<.95){gsap.to(el,{opacity:1,y:0,x:0,yPercent:0,duration:.5,overwrite:'auto'})}},1600)}),{threshold:.2});
- $$('.wd>span,.sub,.cmeta span,.cname,.cline,.ckpi,.copen,.step h3,.step p,.step .tools,.step .wk,.tile,.kit div,.cgrid>*,.sig,.pidx button').forEach(e=>safe.observe(e));
+ const safe=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;setTimeout(()=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&parseFloat(getComputedStyle(el).opacity)<.95){gsap.to(el,{opacity:1,y:0,x:0,yPercent:0,scale:1,duration:.5,overwrite:'auto'})}},1600)}),{threshold:.2});
+ const hsI=$('.hs-img');if(hsI)new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting)setTimeout(()=>{if(getComputedStyle(hsI).clipPath.includes('100%'))gsap.to(hsI,{clipPath:'inset(0% 0 0 0)',duration:.6});o.disconnect()},2000)}),{threshold:.2}).observe(hsI);
+ $$('.hs i,.hs figcaption,.wd>span,.sub,.cmeta span,.cname,.cline,.ckpi,.copen,.step h3,.step p,.step .tools,.step .wk,.tile,.kit div,.cgrid>*,.sig,.pidx button').forEach(e=>safe.observe(e));
  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }else{
  const ld=$('#loader');if(ld)ld.style.display='none';
