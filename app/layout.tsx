@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Barook Farrukh | Art Director & UX/UI Designer",
-  description: "Portfolio website of Barook Farrukh, an art director and UX/UI designer based in Macau. It shows six conceptual commercial products (a neobank app, a hiring platform, an airline app, a resort website, a grocery app and a smartwatch running app) for the US market as hand-built mockups. The page behaves like a design canvas, with multiplayer cursors, a scroll ruler, a redline spec overlay, stacked project cards, a pinned horizontal process timeline and an interactive component lab.",
+  description: "Portfolio website of Barook Farrukh, an art director and UX/UI designer based in Macau. It shows six conceptual commercial products (a neobank app, a hiring platform, an airline app, a resort website, a grocery app and a smartwatch running app) for the US market as hand-built mockups. The page behaves like a design canvas, with multiplayer cursors, a scroll ruler, a redline spec overlay, stacked project cards, a pinned horizontal process timeline, an interactive component lab, and a black-and-white headshot beside a personal quote.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
