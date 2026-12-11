@@ -1,0 +1,22 @@
+/* VOICE  occasion: an art director's portfolio, confident and precise
+   IDEA   the page is a design file: grey canvas, white artboards, frame names, multiplayer cursors, redline specs
+   PICTURE the hero artboard where live cursors stretch the headline; each concept is a full, believable product mockup in its own brand
+   COLOUR canvas grey #D7DAE1, frame white, ink #101217, redline magenta #E2266A, selection blue #2D55F5; each project brings its own brand colours
+   TYPE   Archivo variable (width 62-125) for the site; Geist Mono only for measurements; project brands use their own faces inside mockups
+   LAYOUT laptop: one full-width artboard, headline across, inspector right; phone: headline, artboard, actions stacked */
+:root{color-scheme:light dark;--bg:light-dark(#D7DAE1,#121418);--frame:light-dark(#FCFCFD,#1C1F25);--ink:light-dark(#101217,#ECEEF2);--mute:light-dark(#596070,#9AA1AF);--line:light-dark(#C3C7D0,#2E323B);--red:light-dark(#E2266A,#FF5C93);--sel:light-dark(#2D55F5,#7B93FF);--chip:light-dark(#ECEEF2,#252932)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px/1 "Archivo",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2.5px solid var(--sel);outline-offset:3px;border-radius:6px}
+.spec-on [data-spec]{outline:1px dashed var(--red);outline-offset:-1px;position:relative}
+.spec-on [data-spec]::after{content:attr(data-dim);position:absolute;left:0;top:-22px;z-index:30;background:var(--red);color:#fff;font:500 11px/1 "Geist Mono",monospace;padding:4px 6px;border-radius:3px;white-space:nowrap;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
